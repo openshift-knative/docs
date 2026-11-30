@@ -1,0 +1,27 @@
+= Autoscaling functions with the KEDA deployer
+:compat-mode!:
+// Metadata:
+:description: Use the KEDA deployer to drive request-based autoscaling and scale-to-zero for {serverlessproductname} Functions 2.0.
+
+// ============================================================================
+// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
+// ============================================================================
+
+// TODO: Intro — by default a function scales on HTTP traffic; the keda deployer drives
+// autoscaling with the Custom Metrics Autoscaler. Also the deployer used for Kafka.
+
+== Prerequisites
+
+// TODO: Custom Metrics Autoscaler Operator installed; a function from Getting started.
+
+== Deploying a function with the KEDA deployer
+
+// TODO: func deploy --deployer keda (or FUNC_DEPLOYER=keda).
+
+== Configuring scaling bounds
+
+// TODO: scale.min / scale.max in func.yaml; scale-to-zero with min 0.
+
+== Verifying autoscaling
+
+// TODO: inspect the scaling resources the keda deployer creates (resource kinds = SME).

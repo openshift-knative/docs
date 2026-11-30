@@ -1,0 +1,26 @@
+= About {serverlessproductname} Functions 2.0
+:compat-mode!:
+// Metadata:
+:description: Overview of {serverlessproductname} Functions 2.0 and what you can build with it.
+
+// ============================================================================
+// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
+// ============================================================================
+
+// TODO: Technology Preview admonition (confirm TP vs Developer Preview designation).
+
+// TODO: Intro — what Functions 2.0 is: stateless, event-driven functions that the
+// func CLI builds into container images and runs as Knative services on OpenShift.
+
+== Supported languages and templates
+
+// TODO: languages (Go, Python); http and cloudevents function templates.
+
+== How functions run
+
+// TODO: brief concept — function as a Knative service; HTTP vs event-driven (Kafka);
+// how building, deploying, and autoscaling fit together (pointers to the task pages).
+
+== Next steps
+
+// TODO: link to xref:serverless-2:getting-started.adoc[Getting started].

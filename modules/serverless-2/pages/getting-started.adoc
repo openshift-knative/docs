@@ -1,0 +1,37 @@
+= Getting started with {serverlessproductname} Functions 2.0
+:compat-mode!:
+// Metadata:
+:description: Create a function, run it locally, then build and deploy it to {ocp} with {serverlessproductname} Functions 2.0.
+
+// ============================================================================
+// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
+// Scope: local development + build/deploy. Autoscaling, web console, and Kafka
+// are separate pages. A fuller content draft is parked in the working repo
+// (SRVOCF_1068_PAGE_DRAFT.adoc).
+// ============================================================================
+
+// TODO: Intro — one or two lines; this page takes a function from local creation to
+// a running deployment on the cluster.
+
+== Prerequisites
+
+// TODO: cluster + oc; func CLI install; image registry (push + cluster pull);
+// Serverless operator / Knative Serving enabled.
+
+== Developing a function locally
+
+// TODO: func create -> func run -> func invoke; iterate loop. Go and Python;
+// http and cloudevents templates.
+
+== Building and deploying a function to the cluster
+
+// TODO: host builder (no local container daemon, Go/Python) + registry;
+// deploy, invoke, logs.
+
+== Next steps
+
+// TODO: pointers to the autoscaling, web console, and Kafka pages.
+
+== Cleanup
+
+// TODO: func delete.

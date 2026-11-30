@@ -1,0 +1,33 @@
+= Event-driven functions with Apache Kafka
+:compat-mode!:
+// Metadata:
+:description: Trigger {serverlessproductname} Functions 2.0 from an Apache Kafka topic, with consumer-lag autoscaling.
+
+// ============================================================================
+// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
+// ============================================================================
+
+// TODO: Technology Preview admonition.
+
+// TODO: Intro — a function can be triggered by records on a Kafka topic (delivered as
+// CloudEvents) instead of HTTP. A runtime sidecar consumes the topic; the keda deployer
+// scales on consumer lag.
+
+== Prerequisites
+
+// TODO: reachable Kafka cluster + topic; Custom Metrics Autoscaler Operator (keda
+// deployer is required for Kafka).
+
+== Configuring a Kafka trigger
+
+// TODO: run.kafka (brokers/topic/consumerGroup) + deployer keda +
+// scale.keda.triggers (type kafka, lagThreshold) in func.yaml.
+
+== Deploying and verifying
+
+// TODO: func deploy; produce a record; confirm delivery via func logs.
+
+== Additional resources
+
+// TODO: link the upstream Kafka functions guide for TLS/SASL, delivery semantics,
+// and lag-autoscaling depth (canonical URL = SME).

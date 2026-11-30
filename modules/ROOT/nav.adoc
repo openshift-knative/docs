@@ -33,6 +33,12 @@
 *** xref:serverless:serving/serving-kourier-istio-ingresses.adoc[Kourier and Istio ingresses]
 ** Functions
 *** xref:serverless:functions/backstage-templates.adoc[Backstage Templates for Knative Functions]
+* Serverless 2.0
+** xref:serverless-2:about.adoc[About Functions 2.0]
+** xref:serverless-2:getting-started.adoc[Getting started]
+** xref:serverless-2:autoscaling-keda.adoc[Autoscaling functions with the KEDA deployer]
+** xref:serverless-2:web-console.adoc[Managing functions from the web console]
+** xref:serverless-2:kafka.adoc[Event-driven functions with Apache Kafka]
 * Serverless Logic
 ** xref:serverless-logic:about.adoc[About OpenShift Serverless Logic]
 ** xref:serverless-logic:release-notes.adoc[Release notes]
