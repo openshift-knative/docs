@@ -30,7 +30,7 @@
 
 == Next steps
 
-// TODO: pointers to the autoscaling, web console, and Kafka pages.
+// TODO: pointers to the autoscaling and Kafka pages.
 
 == Cleanup
 
