@@ -17,7 +17,6 @@ The `keda` deployer runs the function as a Kubernetes Deployment with a KEDA sca
 * You have a function, for example one created in xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0].
 * You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
 * The {custommetricsautoscaleroperatorname} is installed.
-* You have a container image registry that you can push images to and that the cluster can pull from.
 
 .Procedure
 
@@ -41,7 +40,7 @@ scale:
 +
 [source,terminal]
 ----
-$ func deploy --builder host --registry registry.example.com/<your_namespace>
+$ func deploy
 ----
 +
 Because `func.yaml` sets `deployer: keda`, the function is deployed as a KEDA-scaled Deployment. You can also select the deployer on the command line with `func deploy --deployer keda`, or by setting `export FUNC_DEPLOYER=keda`.

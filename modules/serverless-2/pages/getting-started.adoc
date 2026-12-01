@@ -55,25 +55,24 @@ The `func invoke` command sends a test request to the function and prints the re
 
 When the function works locally, build it into a container image and deploy it as a Knative service on the cluster.
 
-{serverlessproductname} Functions 2.0 includes a _host builder_ that builds the function image directly on your machine, without a local container daemon such as Podman or Docker. The host builder supports Go and Python functions.
+On {ocp}, `func` detects the cluster's integrated image registry and uses it automatically, so you do not need to configure a registry.
 
 .Prerequisites
 
 * You have a function directory, for example one created in the previous section.
 * You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
 * The {serverlessoperatorname} is installed and Knative Serving is enabled, because the function is deployed as a Knative service.
-* You have a container image registry that you can push images to and that the cluster can pull from, for example `registry.example.com/<your_namespace>`. This can be the internal {ocp} registry or an external registry.
 
 .Procedure
 
-. From the function directory, build and deploy the function with the host builder:
+. From the function directory, build and deploy the function:
 +
 [source,terminal]
 ----
-$ func deploy --builder host --registry registry.example.com/<your_namespace>
+$ func deploy
 ----
 +
-The command builds the image with the host builder, pushes it to the registry, and deploys the function as a Knative service. The service scales automatically with incoming traffic, and scales to zero when it is idle. The output includes the URL of the deployed function.
+The command builds the function image, pushes it to the cluster's integrated image registry, and deploys the function as a Knative service. The service scales automatically with incoming traffic, and scales to zero when it is idle. The output includes the URL of the deployed function.
 
 . Invoke the deployed function:
 +

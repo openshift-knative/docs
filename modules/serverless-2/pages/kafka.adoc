@@ -22,7 +22,6 @@ $ func create -l go -t cloudevents hello
 * You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
 * The {custommetricsautoscaleroperatorname} is installed, because Kafka-triggered functions use the `keda` deployer.
 * You have an Apache Kafka cluster that the function can reach, and a topic to consume from.
-* You have a container image registry that you can push images to and that the cluster can pull from.
 
 .Procedure
 
@@ -52,7 +51,7 @@ The `cloudevents` template sets `invoke: cloudevent` for you. The sidecar consum
 +
 [source,terminal]
 ----
-$ func deploy --builder host --registry registry.example.com/<your_namespace>
+$ func deploy
 ----
 
 . Produce a record to the topic, then confirm the function received it by viewing its logs:
