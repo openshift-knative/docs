@@ -3,35 +3,102 @@
 // Metadata:
 :description: Create a function, run it locally, then build and deploy it to {ocp} with {serverlessproductname} Functions 2.0.
 
-// ============================================================================
-// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
-// Scope: local development + build/deploy. Autoscaling, web console, and Kafka
-// are separate pages. A fuller content draft is parked in the working repo
-// (SRVOCF_1068_PAGE_DRAFT.adoc).
-// ============================================================================
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
 
-// TODO: Intro — one or two lines; this page takes a function from local creation to
-// a running deployment on the cluster.
+With {serverlessproductname} Functions 2.0, you write a function in a supported language, and the `func` CLI builds it into a container image and runs it as a Knative service on {ocp}. This guide takes a function from local creation to a running deployment on the cluster. Later pages add xref:serverless-2:autoscaling-keda.adoc[autoscaling with the KEDA deployer] and xref:serverless-2:kafka.adoc[event-driven functions with Apache Kafka].
 
 == Prerequisites
 
-// TODO: cluster + oc; func CLI install; image registry (push + cluster pull);
-// Serverless operator / Knative Serving enabled.
+* You have the `func` CLI installed.
+
+Deploying to a cluster has further prerequisites, listed in xref:serverless-2:getting-started.adoc#building-and-deploying-a-function-to-the-cluster[Building and deploying a function to the cluster].
 
 == Developing a function locally
 
-// TODO: func create -> func run -> func invoke; iterate loop. Go and Python;
-// http and cloudevents templates.
+Before you deploy anything to the cluster, you can create a function, run it, and call it on your own machine. This is the fastest way to iterate on your code.
 
+.Procedure
+
+. Create a function. The following command creates a Go function that responds to HTTP requests:
++
+[source,terminal]
+----
+$ func create -l go -t http hello
+----
++
+To use a different language or trigger type, change the flags. For example, use `-l python` for a Python function, or `-t cloudevents` to scaffold a function that handles CloudEvents instead of plain HTTP requests. The command creates a `hello` directory that contains your function handler and a `func.yaml` configuration file.
+
+. Change into the function directory and run the function locally:
++
+[source,terminal]
+----
+$ cd hello
+$ func run
+----
++
+The `func run` command builds the function and starts it on your machine, then prints the local URL that it is listening on.
+
+. In a second terminal, invoke the running function:
++
+[source,terminal]
+----
+$ func invoke
+----
++
+The `func invoke` command sends a test request to the function and prints the response. Edit your handler and repeat the `func run` and `func invoke` steps to iterate on the function.
+
+[id="building-and-deploying-a-function-to-the-cluster"]
 == Building and deploying a function to the cluster
 
-// TODO: host builder (no local container daemon, Go/Python) + registry;
-// deploy, invoke, logs.
+When the function works locally, build it into a container image and deploy it as a Knative service on the cluster.
+
+{serverlessproductname} Functions 2.0 includes a _host builder_ that builds the function image directly on your machine, without a local container daemon such as Podman or Docker. The host builder supports Go and Python functions.
+
+.Prerequisites
+
+* You have a function directory, for example one created in the previous section.
+* You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
+* The {serverlessoperatorname} is installed and Knative Serving is enabled, because the function is deployed as a Knative service.
+* You have a container image registry that you can push images to and that the cluster can pull from, for example `registry.example.com/<your_namespace>`. This can be the internal {ocp} registry or an external registry.
+
+.Procedure
+
+. From the function directory, build and deploy the function with the host builder:
++
+[source,terminal]
+----
+$ func deploy --builder host --registry registry.example.com/<your_namespace>
+----
++
+The command builds the image with the host builder, pushes it to the registry, and deploys the function as a Knative service. The service scales automatically with incoming traffic, and scales to zero when it is idle. The output includes the URL of the deployed function.
+
+. Invoke the deployed function:
++
+[source,terminal]
+----
+$ func invoke
+----
+
+. View the function logs:
++
+[source,terminal]
+----
+$ func logs
+----
 
 == Next steps
 
-// TODO: pointers to the autoscaling and Kafka pages.
+* xref:serverless-2:autoscaling-keda.adoc[Autoscale functions with the KEDA deployer].
+* xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka].
 
 == Cleanup
 
-// TODO: func delete.
+To remove a deployed function, run the following command from the function directory:
+
+[source,terminal]
+----
+$ func delete
+----
