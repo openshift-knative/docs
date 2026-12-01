@@ -3,24 +3,15 @@
 // Metadata:
 :description: Overview of {serverlessproductname} Functions 2.0 and what you can build with it.
 
-// ============================================================================
-// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
-// ============================================================================
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
 
-// TODO: Technology Preview admonition (confirm TP vs Developer Preview designation).
+{serverlessproductname} Functions 2.0 lets you develop stateless, event-driven functions and deploy them to {ocp}. You write a function handler in a supported language, and the `func` CLI builds it into a container image and deploys it to the cluster as a Knative service.
 
-// TODO: Intro — what Functions 2.0 is: stateless, event-driven functions that the
-// func CLI builds into container images and runs as Knative services on OpenShift.
-
-== Supported languages and templates
-
-// TODO: languages (Go, Python); http and cloudevents function templates.
-
-== How functions run
-
-// TODO: brief concept — function as a Knative service; HTTP vs event-driven (Kafka);
-// how building, deploying, and autoscaling fit together (pointers to the task pages).
+You develop and deploy functions with the `func` CLI. A typical workflow is to create a function, run and invoke it locally to iterate, and then build and deploy it to the cluster. See xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0].
 
 == Next steps
 
-// TODO: link to xref:serverless-2:getting-started.adoc[Getting started].
+* xref:serverless-2:getting-started.adoc[Get started with {serverlessproductname} Functions 2.0].

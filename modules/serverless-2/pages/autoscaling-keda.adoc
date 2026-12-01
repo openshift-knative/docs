@@ -1,27 +1,59 @@
 = Autoscaling functions with the KEDA deployer
 :compat-mode!:
 // Metadata:
-:description: Use the KEDA deployer to drive request-based autoscaling and scale-to-zero for {serverlessproductname} Functions 2.0.
+:description: Use the KEDA deployer to autoscale {serverlessproductname} Functions 2.0 on HTTP request load.
 
-// ============================================================================
-// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
-// ============================================================================
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
 
-// TODO: Intro — by default a function scales on HTTP traffic; the keda deployer drives
-// autoscaling with the Custom Metrics Autoscaler. Also the deployer used for Kafka.
+By default, a function is deployed as a Knative service that autoscales on request concurrency and scales to zero when idle. To drive autoscaling with the {custommetricsautoscaleroperatorname} (KEDA) instead, deploy the function with the `keda` deployer.
 
-== Prerequisites
+The `keda` deployer runs the function as a Kubernetes Deployment with a KEDA scaler attached. This page covers HTTP request-based autoscaling. The same deployer also scales functions on Apache Kafka consumer lag; see xref:serverless-2:kafka.adoc[Event-driven functions with Apache Kafka].
 
-// TODO: Custom Metrics Autoscaler Operator installed; a function from Getting started.
+.Prerequisites
 
-== Deploying a function with the KEDA deployer
+* You have a function, for example one created in xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0].
+* You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
+* The {custommetricsautoscaleroperatorname} is installed.
+* You have a container image registry that you can push images to and that the cluster can pull from.
 
-// TODO: func deploy --deployer keda (or FUNC_DEPLOYER=keda).
+.Procedure
 
-== Configuring scaling bounds
+. In the function's `func.yaml`, set the deployer to `keda`, the scaling bounds, and an `http` trigger:
++
+[source,yaml]
+----
+deployer: keda
+scale:
+  min: 0
+  max: 10
+  keda:
+    triggers:
+      - type: http
+        targetValue: 100
+----
++
+`targetValue` is the target request rate per replica, measured over a one-minute window; KEDA adds replicas when the measured rate exceeds it, up to `max`, and removes them down to `min`. When `min` is `0`, the function scales to zero while there is no traffic. If you omit `targetValue`, it defaults to `100`.
 
-// TODO: scale.min / scale.max in func.yaml; scale-to-zero with min 0.
+. Deploy the function:
++
+[source,terminal]
+----
+$ func deploy --builder host --registry registry.example.com/<your_namespace>
+----
++
+Because `func.yaml` sets `deployer: keda`, the function is deployed as a KEDA-scaled Deployment. You can also select the deployer on the command line with `func deploy --deployer keda`, or by setting `export FUNC_DEPLOYER=keda`.
 
-== Verifying autoscaling
+. Verify that the KEDA scaling resource was created:
++
+[source,terminal]
+----
+$ oc get httpscaledobject
+----
 
-// TODO: inspect the scaling resources the keda deployer creates (resource kinds = SME).
+[NOTE]
+====
+A function scales on a single trigger type. The `keda` deployer does not support combining an `http` trigger and a `kafka` trigger on the same function.
+====

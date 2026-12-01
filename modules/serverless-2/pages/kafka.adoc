@@ -3,31 +3,70 @@
 // Metadata:
 :description: Trigger {serverlessproductname} Functions 2.0 from an Apache Kafka topic, with consumer-lag autoscaling.
 
-// ============================================================================
-// SKELETON — SRVOCF-1068. Structure only; prose not written yet.
-// ============================================================================
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
 
-// TODO: Technology Preview admonition.
+A function can be triggered by records on an Apache Kafka topic instead of HTTP requests. A runtime sidecar consumes the topic and delivers each record to the function as a CloudEvent over HTTP, and the `keda` deployer scales the function on consumer lag.
 
-// TODO: Intro — a function can be triggered by records on a Kafka topic (delivered as
-// CloudEvents) instead of HTTP. A runtime sidecar consumes the topic; the keda deployer
-// scales on consumer lag.
+Because records are delivered as CloudEvents, the function must be a CloudEvents handler. Create one with the `cloudevents` template:
 
-== Prerequisites
+[source,terminal]
+----
+$ func create -l go -t cloudevents hello
+----
 
-// TODO: reachable Kafka cluster + topic; Custom Metrics Autoscaler Operator (keda
-// deployer is required for Kafka).
+.Prerequisites
 
-== Configuring a Kafka trigger
+* You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
+* The {custommetricsautoscaleroperatorname} is installed, because Kafka-triggered functions use the `keda` deployer.
+* You have an Apache Kafka cluster that the function can reach, and a topic to consume from.
+* You have a container image registry that you can push images to and that the cluster can pull from.
 
-// TODO: run.kafka (brokers/topic/consumerGroup) + deployer keda +
-// scale.keda.triggers (type kafka, lagThreshold) in func.yaml.
+.Procedure
 
-== Deploying and verifying
+. Configure the Kafka trigger in the function's `func.yaml`. Set `invoke: cloudevent`, the `keda` deployer, the Kafka connection under `run.kafka`, and a `kafka` scaling trigger:
++
+[source,yaml]
+----
+invoke: cloudevent
+deployer: keda
+run:
+  kafka:
+    brokers: my-cluster-kafka-bootstrap:9092
+    topic: orders
+    consumerGroup: hello
+scale:
+  min: 0
+  max: 10
+  keda:
+    triggers:
+      - type: kafka
+        lagThreshold: 5
+----
++
+The `cloudevents` template sets `invoke: cloudevent` for you. The sidecar consumes the `orders` topic as part of the `hello` consumer group and delivers each record to the function. KEDA scales the function on consumer lag, adding a replica for approximately every `lagThreshold` records of lag, up to `max`.
 
-// TODO: func deploy; produce a record; confirm delivery via func logs.
+. Deploy the function:
++
+[source,terminal]
+----
+$ func deploy --builder host --registry registry.example.com/<your_namespace>
+----
 
+. Produce a record to the topic, then confirm the function received it by viewing its logs:
++
+[source,terminal]
+----
+$ func logs
+----
+
+== Connecting to a secured Kafka cluster
+
+To connect to a Kafka cluster that requires encryption or authentication, set `run.kafka.securityProtocol` to one of `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`, and add the matching `run.kafka.tls` or `run.kafka.sasl` configuration. For the full set of security and delivery options, see the upstream guide in xref:serverless-2:kafka.adoc#additional-resources[Additional resources].
+
+[id="additional-resources"]
 == Additional resources
 
-// TODO: link the upstream Kafka functions guide for TLS/SASL, delivery semantics,
-// and lag-autoscaling depth (canonical URL = SME).
+* link:https://github.com/knative/func/tree/main/docs/kafka-functions[Kafka functions guide] in the upstream Knative Functions documentation, for TLS and SASL authentication, delivery semantics such as retries and backoff, and consumer-lag autoscaling in depth.
