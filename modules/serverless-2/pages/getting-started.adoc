@@ -1,0 +1,108 @@
+= Getting started with {serverlessproductname} Functions 2.0
+:compat-mode!:
+// Metadata:
+:description: Create a function, run it locally, then build and deploy it to {ocp} with {serverlessproductname} Functions 2.0.
+
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
+
+With {serverlessproductname} Functions 2.0, you write a function in a supported language, and the `func` CLI builds it into a container image and runs it on {ocp}. This guide takes a function from local creation to a running deployment on the cluster. Later pages add xref:serverless-2:autoscaling-keda.adoc[autoscaling with the KEDA deployer] and xref:serverless-2:kafka.adoc[event-driven functions with Apache Kafka].
+
+== Prerequisites
+
+* You have the `func` CLI installed.
+* You have a container engine such as Podman or Docker installed, which `func` uses to build the function image.
+
+Deploying to a cluster has further prerequisites, listed in xref:serverless-2:getting-started.adoc#building-and-deploying-a-function-to-the-cluster[Building and deploying a function to the cluster].
+
+== Developing a function locally
+
+Before you deploy anything to the cluster, you can create a function, run it, and call it on your own machine. This is the fastest way to iterate on your code.
+
+.Procedure
+
+. Create a function. The following command creates a Go function that responds to HTTP requests:
++
+[source,terminal]
+----
+$ func create -l go -t http hello
+----
++
+To use a different language or trigger type, change the flags. For example, use `-l python` for a Python function, or `-t cloudevents` to scaffold a function that handles CloudEvents instead of plain HTTP requests. The command creates a `hello` directory that contains your function handler and a `func.yaml` configuration file.
+
+. Change into the function directory and run the function locally:
++
+[source,terminal]
+----
+$ cd hello
+$ func run
+----
++
+The `func run` command builds the function and starts it on your machine, then prints the local URL that it is listening on.
+
+. In a second terminal, invoke the running function:
++
+[source,terminal]
+----
+$ func invoke
+----
++
+The `func invoke` command sends a test request to the function and prints the response. Edit your handler and repeat the `func run` and `func invoke` steps to iterate on the function.
+
+[id="building-and-deploying-a-function-to-the-cluster"]
+== Building and deploying a function to the cluster
+
+When the function works locally, build it into a container image and deploy it to the cluster. By default, the function is deployed as a plain Kubernetes Deployment.
+
+On {ocp}, `func` detects the cluster's integrated image registry and uses it automatically, so you do not need to configure a registry.
+
+[NOTE]
+====
+To keep this first deployment simple and easy to follow, this guide uses a raw deployment: the function runs as a fixed number of replicas. Because it does not autoscale or scale to zero, this deployment does not yet behave like a typical serverless workload. You add that behavior in the next step by deploying with the KEDA deployer — see xref:serverless-2:autoscaling-keda.adoc[Autoscaling functions with the KEDA deployer].
+====
+
+.Prerequisites
+
+* You have a function directory, for example one created in the previous section.
+* You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
+
+.Procedure
+
+. From the function directory, build and deploy the function:
++
+[source,terminal]
+----
+$ func deploy
+----
++
+The command builds the function image, pushes it to the cluster's integrated image registry, and deploys the function as a Kubernetes Deployment.
+
+. Invoke the deployed function:
++
+[source,terminal]
+----
+$ func invoke
+----
+
+. View the function's logs. Because this is a raw deployment, read the Deployment's logs with `oc`:
++
+[source,terminal]
+----
+$ oc logs deployment/hello -c user-container
+----
+
+== Next steps
+
+* xref:serverless-2:autoscaling-keda.adoc[Autoscale functions with the KEDA deployer].
+* xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka].
+
+== Cleanup
+
+To remove a deployed function, run the following command from the function directory:
+
+[source,terminal]
+----
+$ func delete
+----

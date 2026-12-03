@@ -1,0 +1,67 @@
+= Autoscaling functions with the KEDA deployer
+:compat-mode!:
+// Metadata:
+:description: Use the KEDA deployer to autoscale {serverlessproductname} Functions 2.0 on HTTP request load.
+
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
+
+By default, a function is deployed as a plain Kubernetes Deployment with a fixed number of replicas, which does not autoscale. To add request-based autoscaling, including scale-to-zero, deploy the function with the {custommetricsautoscaleroperatorname} (KEDA) deployer.
+
+The `keda` deployer runs the function as a Kubernetes Deployment with a KEDA scaler attached. This page covers HTTP request-based autoscaling. The same deployer also scales functions on Apache Kafka consumer lag; see xref:serverless-2:kafka.adoc[Event-driven functions with Apache Kafka].
+
+.Prerequisites
+
+* You have a function, for example one created in xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0].
+* You have access to an {ocp} cluster, and you are logged in with the `oc` CLI.
+* The {custommetricsautoscaleroperatorname} is installed.
+
+.Procedure
+
+. If the function is already deployed with a different deployer — for example, you followed Getting started, which uses the raw deployer — delete that deployment first. A function cannot be switched to another deployer in place:
++
+[source,terminal]
+----
+$ func delete
+----
+
+. In the function's `func.yaml`, set the deployer to `keda`, the scaling bounds, and an `http` trigger:
++
+[source,yaml]
+----
+deployer: keda
+scale:
+  min: 0
+  max: 10
+  keda:
+    triggers:
+      - type: http
+        targetValue: 100
+----
++
+`targetValue` is the target request rate per replica, measured over a one-minute window; KEDA adds replicas when the measured rate exceeds it, up to `max`, and removes them down to `min`. When `min` is `0`, the function scales to zero while there is no traffic. If you omit `targetValue`, it defaults to `100`.
+
+. Deploy the function:
++
+[source,terminal]
+----
+$ func deploy
+----
++
+Because `func.yaml` sets `deployer: keda`, the function is deployed as a KEDA-scaled Deployment. You can also select the deployer on the command line with `func deploy --deployer keda`, or by setting `export FUNC_DEPLOYER=keda`.
+
+. Verify that the function autoscales. Watch the Deployment's replica count rise under load and return to zero when idle:
++
+[source,terminal]
+----
+$ oc get deployment hello -w
+----
++
+By default, the function scales back to zero about five minutes after the last request.
+
+[NOTE]
+====
+A function scales on a single trigger type. The `keda` deployer does not support combining an `http` trigger and a `kafka` trigger on the same function.
+====
