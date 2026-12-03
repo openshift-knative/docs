@@ -13,6 +13,7 @@ With {serverlessproductname} Functions 2.0, you write a function in a supported 
 == Prerequisites
 
 * You have the `func` CLI installed.
+* You have a container engine such as Podman or Docker installed, which `func` uses to build the function image.
 
 Deploying to a cluster has further prerequisites, listed in xref:serverless-2:getting-started.adoc#building-and-deploying-a-function-to-the-cluster[Building and deploying a function to the cluster].
 
@@ -85,11 +86,11 @@ The command builds the function image, pushes it to the cluster's integrated ima
 $ func invoke
 ----
 
-. View the function logs:
+. View the function's logs. Because this is a raw deployment, read the Deployment's logs with `oc`:
 +
 [source,terminal]
 ----
-$ func logs
+$ oc logs deployment/hello -c user-container
 ----
 
 == Next steps
