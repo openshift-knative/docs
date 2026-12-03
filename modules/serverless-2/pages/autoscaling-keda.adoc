@@ -8,7 +8,7 @@
 {serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
 ====
 
-By default, a function is deployed as a plain Kubernetes Deployment with a fixed number of replicas, which does not autoscale. To add request-based autoscaling, including scale-to-zero, deploy the function with the `keda` deployer, which uses the {custommetricsautoscaleroperatorname}.
+By default, a function is deployed as a plain Kubernetes Deployment with a fixed number of replicas, which does not autoscale. To add request-based autoscaling, including scale-to-zero, deploy the function with the {custommetricsautoscaleroperatorname} (KEDA) deployer.
 
 The `keda` deployer runs the function as a Kubernetes Deployment with a KEDA scaler attached. This page covers HTTP request-based autoscaling. The same deployer also scales functions on Apache Kafka consumer lag; see xref:serverless-2:kafka.adoc[Event-driven functions with Apache Kafka].
 
