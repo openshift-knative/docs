@@ -68,4 +68,4 @@ To connect to a Kafka cluster that requires encryption or authentication, set `r
 [id="additional-resources"]
 == Additional resources
 
-* link:https://github.com/knative/func/tree/main/docs/kafka-functions[Kafka functions guide] in the upstream Knative Functions documentation, for TLS and SASL authentication, delivery semantics such as retries and backoff, and consumer-lag autoscaling in depth.
+* link:https://github.com/knative/func/tree/main/docs/kafka-functions[Kafka functions guide] in the upstream `func` documentation, for TLS and SASL authentication, delivery semantics such as retries and backoff, and consumer-lag autoscaling in depth.
