@@ -97,7 +97,7 @@ $ oc logs deployment/hello -c user-container
 
 * xref:serverless-2:autoscaling-keda.adoc[Autoscale functions with the KEDA deployer].
 * xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka].
-* xref:serverless-2:web-console.adoc[Manage functions from the web console].
+* xref:serverless-2:console-plugin.adoc[Manage functions with the console plugin].
 
 == Cleanup
 
