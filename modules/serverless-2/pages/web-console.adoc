@@ -15,35 +15,9 @@ Each function lives in its own GitHub repository. When you create a function, th
 
 == Prerequisites
 
-* You have access to an {ocp} 4.22 or later cluster with cluster administrator privileges, and you are logged in with the `oc` CLI.
-* You have the `helm` CLI installed.
+* The {serverlessoperatorname} is installed on the cluster. The console plugin is installed and enabled together with the Operator, and a *FaaS* entry appears in the web console navigation.
+* You have access to a project in which you can create resources.
 * You have a GitHub link:https://github.com/settings/personal-access-tokens[personal access token] with write access to *Administration*, *Contents*, *Secrets*, and *Workflows* for the repositories that the plugin manages.
-
-== Installing the console plugin
-
-The plugin is installed with a Helm chart from the plugin repository.
-
-.Procedure
-
-. Clone the link:https://github.com/openshift/faas-console-plugin[plugin repository] and change into it.
-
-. Deploy the plugin:
-+
-[source,terminal]
-----
-$ make deploy
-----
-+
-The command installs the Helm chart into the `console-functions-plugin` namespace, enables the plugin on the console Operator, and restarts the console pods. To deploy a specific build, pass its image tag:
-+
-[source,terminal]
-----
-$ make deploy IMAGE=quay.io/redhat-user-workloads/ocp-serverless-tenant/faas-console-plugin:<commit>
-----
-+
-Available tags are listed in the link:https://quay.io/repository/redhat-user-workloads/ocp-serverless-tenant/faas-console-plugin?tab=tags[container registry].
-
-. Verify that the plugin is enabled. Refresh the web console. A *FaaS* entry appears under *Workloads* in the *Administrator* perspective, and in the navigation of the *Developer* perspective.
 
 == Connecting to GitHub
 
@@ -89,18 +63,9 @@ The *Functions* page lists the functions in your repositories and on the cluster
 
 To remove a function from the cluster, click the delete icon in the function's row and confirm *Undeploy*. The GitHub repository is not deleted.
 
-== Uninstalling the console plugin
-
-From the plugin repository, run:
-
-[source,terminal]
-----
-$ make undeploy
-----
-
 == Additional resources
 
-* link:{plugin-repo}/README.md[Serverless Functions console plugin README]: installation, local development, and testing.
+* link:{plugin-repo}/README.md[Serverless Functions console plugin README]: local development, testing, and deploying development builds.
 * link:{plugin-repo}/docs/ARCHITECTURE.md[Architecture]: plugin layers and design.
 * link:{plugin-repo}/docs/TESTING.md[Testing] and link:{plugin-repo}/docs/STYLEGUIDE.md[Style guide]: for contributors.
 * xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0]: the equivalent `func` CLI workflow.
