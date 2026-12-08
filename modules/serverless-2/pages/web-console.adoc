@@ -1,0 +1,106 @@
+= Managing functions from the web console
+:compat-mode!:
+// Metadata:
+:description: Create, edit, deploy, and undeploy {serverlessproductname} Functions 2.0 from the {ocp} web console with the Serverless Functions console plugin.
+:plugin-repo: https://github.com/openshift/faas-console-plugin/blob/master
+
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
+
+The Serverless Functions console plugin lets you create, edit, and deploy functions from the {ocp} web console, without using the `func` CLI.
+
+Each function lives in its own GitHub repository. When you create a function, the plugin creates the repository, pushes the function source and a GitHub Actions workflow, and stores a namespace-scoped `KUBECONFIG` secret in the repository. The workflow builds the function image and deploys it to your cluster whenever you push to the configured branch.
+
+== Prerequisites
+
+* You have access to an {ocp} 4.22 or later cluster with cluster administrator privileges, and you are logged in with the `oc` CLI.
+* You have the `helm` CLI installed.
+* You have a GitHub link:https://github.com/settings/personal-access-tokens[personal access token] with write access to *Administration*, *Contents*, *Secrets*, and *Workflows* for the repositories that the plugin manages.
+
+== Installing the console plugin
+
+The plugin is installed with a Helm chart from the plugin repository.
+
+.Procedure
+
+. Clone the link:https://github.com/openshift/faas-console-plugin[plugin repository] and change into it.
+
+. Deploy the plugin:
++
+[source,terminal]
+----
+$ make deploy
+----
++
+The command installs the Helm chart into the `console-functions-plugin` namespace, enables the plugin on the console Operator, and restarts the console pods. To deploy a specific build, pass its image tag:
++
+[source,terminal]
+----
+$ make deploy IMAGE=quay.io/redhat-user-workloads/ocp-serverless-tenant/faas-console-plugin:<commit>
+----
++
+Available tags are listed in the link:https://quay.io/repository/redhat-user-workloads/ocp-serverless-tenant/faas-console-plugin?tab=tags[container registry].
+
+. Verify that the plugin is enabled. Refresh the web console. A *FaaS* entry appears under *Workloads* in the *Administrator* perspective, and in the navigation of the *Developer* perspective.
+
+== Connecting to GitHub
+
+Before you can create functions, connect the plugin to GitHub.
+
+.Procedure
+
+. In the web console, click *FaaS* to open the *Functions* page.
+. Click *Connect to GitHub* in the top-right corner.
+. Enter your personal access token and click *Connect*.
+
+The *Create new function* button is enabled after the connection succeeds.
+
+== Creating a function
+
+.Procedure
+
+. On the *Functions* page, click *Create new function*.
+. Under *GitHub Settings*, enter the *Owner*, *Repository*, and *Branch*. The plugin creates this repository, so it must not already exist. Pushes to the branch trigger deployments.
+. Under *Function Settings*, enter:
+** *Name*: the function name, using lowercase letters, numbers, and hyphens.
+** *Language*: *Node.js*, *Python*, *Go*, or *Quarkus*.
+** *Namespace*: the project to deploy the function into.
+** *Registry*: the image registry. Defaults to the cluster's integrated image registry.
+. Optional: under *Environment Variables*, add plain key/value pairs or reference keys from a Secret or ConfigMap in the selected namespace.
+. Click *Create*.
+
+The plugin creates the repository and pushes the initial commit, which starts the GitHub Actions workflow that builds and deploys the function. Track the build in the repository's *Actions* tab.
+
+== Editing and redeploying a function
+
+.Procedure
+
+. On the *Functions* page, click the edit icon in the function's row.
+. Select a file from the tree view and edit it.
+. Click *Save & Deploy*.
+
+The plugin commits your changes to the configured branch, and the workflow rebuilds and redeploys the function.
+
+== Viewing and undeploying functions
+
+The *Functions* page lists the functions in your repositories and on the cluster, with their namespace, runtime, status, URL, and replica count. Click *Refresh* to update the list.
+
+To remove a function from the cluster, click the delete icon in the function's row and confirm *Undeploy*. The GitHub repository is not deleted.
+
+== Uninstalling the console plugin
+
+From the plugin repository, run:
+
+[source,terminal]
+----
+$ make undeploy
+----
+
+== Additional resources
+
+* link:{plugin-repo}/README.md[Serverless Functions console plugin README]: installation, local development, and testing.
+* link:{plugin-repo}/docs/ARCHITECTURE.md[Architecture]: plugin layers and design.
+* link:{plugin-repo}/docs/TESTING.md[Testing] and link:{plugin-repo}/docs/STYLEGUIDE.md[Style guide]: for contributors.
+* xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0]: the equivalent `func` CLI workflow.
