@@ -791,7 +791,7 @@
 <p>The Serverless Functions console plugin lets you create, edit, and deploy functions from the OpenShift Container Platform web console, without using the <code>func</code> CLI.</p>
 </div>
 <div class="paragraph">
-<p>Each function lives in its own GitHub repository. When you create a function, the plugin creates a public repository, pushes the function source and a GitHub Actions workflow, and stores the cluster credentials as a repository secret. The workflow builds the function image and deploys it to your cluster whenever you push to the configured branch. Builds run in GitHub Actions, so they do not appear under <strong>Builds</strong> in the web console.</p>
+<p>Each function lives in its own GitHub repository. When you create a function, the plugin creates a public repository, pushes the function source and a GitHub Actions workflow, and stores the cluster credentials as a repository secret. When you push to the configured branch, the GitHub Actions workflow builds the function image and deploys the function as a <code>Knative Service</code> on your OpenShift cluster. Builds run in GitHub Actions, so they do not appear under <strong>Builds</strong> in the web console.</p>
 </div>
 </div>
 <div id="toc" class="toc">
@@ -815,7 +815,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p>The OpenShift Serverless Operator is installed and the console plugin is enabled. See <a href="https://github.com/openshift/faas-console-plugin#quick-install-via-operator">Quick install via Operator</a>.</p>
+<p>The OpenShift Serverless Operator is installed on your cluster, and Knative Serving is installed and ready.</p>
+</li>
+<li>
+<p>The OpenShift Serverless Operator is installed and the console plugin is enabled.</p>
 </li>
 <li>
 <p>You have a project (namespace) to deploy functions into, with the <code>admin</code> role in it. You have this role automatically in projects that you create.</p>
@@ -1037,9 +1040,6 @@
 <ul>
 <li>
 <p><a href="https://github.com/openshift/faas-console-plugin/blob/master/demo/pdf-transcriber/README.md">PDF transcriber demo README</a>: an example Quarkus function that transcribes PDF files by using Claude on Google Cloud Vertex AI.</p>
-</li>
-<li>
-<p><a href="https://github.com/openshift/faas-console-plugin/blob/master/README.md">Serverless Functions console plugin README</a>: contributing and local development.</p>
 </li>
 <li>
 <p><a href="https://github.com/openshift/faas-console-plugin/blob/master/docs/ARCHITECTURE.md">Architecture</a>: plugin layers and design.</p>
