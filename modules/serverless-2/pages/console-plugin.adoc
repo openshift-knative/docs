@@ -11,11 +11,12 @@
 
 The Serverless Functions console plugin lets you create, edit, and deploy functions from the {ocp} web console, without using the `func` CLI.
 
-Each function lives in its own GitHub repository. When you create a function, the plugin creates a public repository, pushes the function source and a GitHub Actions workflow, and stores the cluster credentials as a repository secret. The workflow builds the function image and deploys it to your cluster whenever you push to the configured branch. Builds run in GitHub Actions, so they do not appear under *Builds* in the web console.
+Each function lives in its own GitHub repository. When you create a function, the plugin creates a public repository, pushes the function source and a GitHub Actions workflow, and stores the cluster credentials as a repository secret. When you push to the configured branch, the GitHub Actions workflow builds the function image and deploys the function as a `Knative Service` on your OpenShift cluster. Builds run in GitHub Actions, so they do not appear under *Builds* in the web console.
 
 == Prerequisites
 
-* The {serverlessoperatorname} is installed and the console plugin is enabled. See link:https://github.com/openshift/faas-console-plugin#quick-install-via-operator[Quick install via Operator].
+* The OpenShift Serverless Operator is installed on your cluster, and Knative Serving is installed and ready.
+* The {serverlessoperatorname} is installed and the console plugin is enabled.
 * You have a project (namespace) to deploy functions into, with the `admin` role in it. You have this role automatically in projects that you create.
 * You have a GitHub link:https://github.com/settings/personal-access-tokens/new[fine-grained personal access token] with *Repository access* set to *All repositories* and the following repository permissions:
 ** *Administration*, *Contents*, *Secrets*, *Variables*, and *Workflows*: read and write
@@ -109,6 +110,5 @@ To remove a function from the cluster, click the delete icon in the function's r
 == Additional resources
 
 * link:{plugin-repo}/demo/pdf-transcriber/README.md[PDF transcriber demo README]: an example Quarkus function that transcribes PDF files by using Claude on Google Cloud Vertex AI.
-* link:{plugin-repo}/README.md[Serverless Functions console plugin README]: contributing and local development.
 * link:{plugin-repo}/docs/ARCHITECTURE.md[Architecture]: plugin layers and design.
 * xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0]: the equivalent `func` CLI workflow.
