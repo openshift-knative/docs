@@ -1,0 +1,114 @@
+= Managing functions with the console plugin
+:compat-mode!:
+// Metadata:
+:description: Create, edit, deploy, and undeploy {serverlessproductname} Functions 2.0 from the {ocp} web console with the Serverless Functions console plugin.
+:plugin-repo: https://github.com/openshift/faas-console-plugin/blob/master
+
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
+
+The Serverless Functions console plugin lets you create, edit, and deploy functions from the {ocp} web console, without using the `func` CLI.
+
+Each function lives in its own GitHub repository. When you create a function, the plugin creates a public repository, pushes the function source and a GitHub Actions workflow, and stores the cluster credentials as a repository secret. The workflow builds the function image and deploys it to your cluster whenever you push to the configured branch. Builds run in GitHub Actions, so they do not appear under *Builds* in the web console.
+
+== Prerequisites
+
+* The {serverlessoperatorname} is installed and the console plugin is enabled. See link:https://github.com/openshift/faas-console-plugin#quick-install-via-operator[Quick install via Operator].
+* You have a project (namespace) to deploy functions into, with the `admin` role in it. You have this role automatically in projects that you create.
+* You have a GitHub link:https://github.com/settings/personal-access-tokens/new[fine-grained personal access token] with *Repository access* set to *All repositories* and the following repository permissions:
+** *Administration*, *Contents*, *Secrets*, *Variables*, and *Workflows*: read and write
+** *Actions*: read-only
+
+== Opening the user interface
+
+.Procedure
+
+. Log in to the {ocp} web console.
+. In the navigation menu, expand *Workloads* and click *FaaS*.
++
+If the *Developer* perspective is enabled, you can also click *FaaS* in the *Developer* perspective navigation menu.
+
+The *Functions* page opens.
+
+== Connecting to GitHub
+
+.Procedure
+
+. Open the *Functions* page. If GitHub is not connected yet, the *Connect to GitHub* dialog opens. You can also click *Connect to GitHub* in the top-right corner.
+. Enter your personal access token and click *Connect*.
+
+Your GitHub avatar appears in the top-right corner, and the *Create function* button is enabled.
+
+== Creating a function
+
+.Procedure
+
+. On the *Functions* page, click *Create function*. If the page already lists functions, the button is labeled *Create new function*.
+. Enter the function settings:
+** *Repository*: the name of the GitHub repository to create. It must not already exist.
+** *Branch*: the branch that triggers deployments.
+** *Name*: the function name, using lowercase letters, numbers, and hyphens.
+** *Language*: *Node.js*, *Python*, *Go*, or *Quarkus*.
+** *Namespace*: the project to deploy the function into.
++
+*Owner* and *Registry* are filled in for you.
+. Optional: add environment variables. See <<adding-environment-variables>>.
+. Click *Create*.
+
+The function appears in the list with the status *Not deployed*, and the first workflow run builds and deploys it. A spinning icon next to the status shows that a run is in progress. When the run finishes, the status changes to *Running*.
+
+[id="adding-environment-variables"]
+== Adding environment variables
+
+When you create a function, you can pass it environment variables from three sources:
+
+* *Plain values*: a name and a value, stored in the function's `func.yaml` in the GitHub repository. Do not use plain values for credentials, because the repository is public.
+* *Secrets*: a key from a Secret in the function's namespace, such as an API key or password.
+* *ConfigMaps*: a key from a ConfigMap in the function's namespace, for non-sensitive configuration.
+
+The function reads the values from the Secret or ConfigMap at runtime; only references are stored in the repository.
+
+.Prerequisites
+
+* Any Secret or ConfigMap that you want to use exists in the namespace that you deploy the function to.
+
+.Procedure
+
+. On the *Create function* page, click *Add environment variable*. The *Environment Variables* section shows a group for plain values, a *Secrets* group, and a *ConfigMaps* group.
+. Add variables to any of the groups:
+** For a plain value, enter the *Name* and *Value*.
+** For a Secret or ConfigMap, enter the *Name* of the environment variable, then select the *Secret* or *ConfigMap* and the *Key*. The lists show only resources in the namespace that you entered, so enter the namespace first.
++
+Click *Add key/value* in a group to add another variable to it, or *Remove* to delete one.
+
+To change environment variables after you create the function, edit the `run.envs` section of `func.yaml` in the editor and click *Save & Deploy*. Reference a Secret key as `{{ secret:<secret_name>:<key> }}` and a ConfigMap key as `{{ configMap:<configmap_name>:<key> }}`.
+
+== Editing and redeploying a function
+
+.Procedure
+
+. On the *Functions* page, click the edit icon in the function's row.
+. Select a file in the file tree and edit it.
+. Click *Save & Deploy*.
+
+The plugin commits your changes to the configured branch, and the workflow rebuilds and redeploys the function. The previous version keeps serving requests until the new one is deployed.
+
+== Verifying the deployment
+
+.Procedure
+
+. On the *Functions* page, wait for the spinning icon next to the status to disappear. If the run fails, a warning icon appears instead; click it to open the failed run on GitHub.
+. In the *URL* column, click the function's link.
+
+== Undeploying a function
+
+To remove a function from the cluster, click the delete icon in the function's row on the *Functions* page and confirm *Undeploy*. The GitHub repository is not deleted.
+
+== Additional resources
+
+* link:{plugin-repo}/demo/pdf-transcriber/README.md[PDF transcriber demo README]: an example Quarkus function that transcribes PDF files by using Claude on Google Cloud Vertex AI.
+* link:{plugin-repo}/README.md[Serverless Functions console plugin README]: contributing and local development.
+* link:{plugin-repo}/docs/ARCHITECTURE.md[Architecture]: plugin layers and design.
+* xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0]: the equivalent `func` CLI workflow.
