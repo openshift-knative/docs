@@ -16,7 +16,7 @@ Each function lives in its own GitHub repository. When you create a function, th
 == Prerequisites
 
 * The OpenShift Serverless Operator is installed on your cluster, and Knative Serving is installed and ready.
-* The {serverlessoperatorname} is installed and the console plugin is enabled.
+* The OpenShift Serverless Functions Operator is installed and the console plugin is enabled.
 * You have a project (namespace) to deploy functions into, with the `admin` role in it. You have this role automatically in projects that you create.
 * You have a GitHub link:https://github.com/settings/personal-access-tokens/new[fine-grained personal access token] with *Repository access* set to *All repositories* and the following repository permissions:
 ** *Administration*, *Contents*, *Secrets*, *Variables*, and *Workflows*: read and write
