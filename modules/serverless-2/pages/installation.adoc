@@ -1,0 +1,135 @@
+= Installing {serverlessproductname} Functions 2.0
+:compat-mode!:
+// Metadata:
+:description: Install the `func` CLI and the OpenShift Serverless Functions Operator using the web console or the CLI.
+
+[IMPORTANT]
+====
+{serverlessproductname} Functions 2.0 is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+====
+
+To use {serverlessproductname} Functions 2.0, you must install the `func` CLI on your machine, and install the OpenShift Serverless Functions Operator on your cluster. After the Operator is installed, you can use the FaaS OpenShift Console Plugin.
+
+== Prerequisites
+
+* You have cluster administrator permissions on {ocp}, or you have cluster or dedicated administrator permissions on Red Hat OpenShift Service on AWS or OpenShift Dedicated.
+* For {ocp}, your cluster has the Marketplace capability enabled or the Red Hat Operator catalog source configured manually.
+
+== Installing the Func CLI
+
+To install the `func` CLI, you must download and unpack a `tar.gz` / `zip` archive for your platform and add the binary to a directory on your `PATH`.
+
+.Procedure
+
+. Download the relevant `func` CLI `tar.gz` archive from the link:https://mirror.openshift.com/pub/cgw/serverless-functions/2.0.1/[Serverless Functions client download mirror].
+. Unpack the archive:
++
+[source,terminal]
+----
+$ tar -xf <filename>
+----
+. Move the `func` binary to a directory on your `PATH`.
+. To check your `PATH`, run:
++
+[source,terminal]
+----
+$ echo $PATH
+----
+
+
+== Installing the OpenShift Serverless Functions Operator from the web console
+
+You can install the OpenShift Serverless Functions Operator from the OperatorHub by using the {ocp} web console.
+
+.Before you begin
+
+* You have logged in to the web console.
+
+.Procedure
+
+. In the web console, navigate to the Operators OperatorHub page.
+. Scroll, or type the keyword *Serverless* into the *Filter by keyword* box to find the *OpenShift Serverless Functions Operator*.
+. Review the information about the Operator and click *Install*.
+. On the *Install Operator* page:
+.. The *Installation Mode* is *All namespaces on the cluster* (default). This mode installs the Operator in the default `openshift-serverless-functions` namespace to watch and be made available to all namespaces in the cluster.
+.. The *Installed Namespace* is `openshift-serverless-functions`.
+.. Select an *Update Channel*:
++
+The `candidate-v2` channel enables installation of the current Tech Preview release of the OpenShift Serverless Functions Operator.
++
+Select the `candidate-v2` channel as the *Update Channel*. The `candidate-v2` channel enables installation of the latest Tech Preview release of the OpenShift Serverless Functions Operator.
++
+.. Select *Automatic* or *Manual* approval strategy.
+. Click *Install* to make the Operator available to the selected namespaces on this {ocp} cluster.
+. From the Catalog Operator Management page, you can monitor the OpenShift Serverless Functions Operator subscription's installation and upgrade progress.
+.. If you selected a *Manual* approval strategy, the subscription's upgrade status remains *Upgrading* until you review and approve its install plan. After approving on the *Install Plan* page, the subscription upgrade status moves to *Up to date*.
+.. If you selected an *Automatic* approval strategy, the upgrade status resolves to *Up to date* without intervention.
+
+.Verification
+
+After the subscription's upgrade status is *Up to date*, select *Catalog > Installed Operators* to verify that the OpenShift Serverless Functions Operator shows up and that its status resolves to *InstallSucceeded* in the relevant namespace.
+
+If it does not:
+
+. Switch to the *Catalog > Operator Management* page and inspect the *Operator Subscriptions* and *Install Plans* tabs for any failures or errors under *Status*.
+. Check the logs of any pods in the `openshift-serverless-functions` project on the *Workloads > Pods* page that are reporting issues to troubleshoot further.
+
+
+== Installing the OpenShift Serverless Functions Operator from the CLI
+
+You can install the OpenShift Serverless Functions Operator from the OperatorHub by using the CLI.
+
+.Before you begin
+
+* You have logged in to the cluster.
+
+.Procedure
+
+. Create a YAML file containing `Namespace`, `OperatorGroup`, and `Subscription` objects to subscribe a namespace to the OpenShift Serverless Functions Operator. For example, create the `serverless-functions-subscription.yaml` file similar to the following example:
++
+[source,yaml]
+----
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-serverless-functions
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: serverless-operators-functions
+  namespace: openshift-serverless-functions
+spec: {}
+---
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: serverless-operator-functions
+  namespace: openshift-serverless-functions
+spec:
+  channel: candidate-v2
+  name: serverless-functions
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+----
+
++
+`spec.channel`:: The channel name of the Operator. The `candidate-v2` channel enables installation of the most recent Tech Preview version of the OpenShift Serverless Functions Operator.
++
+`spec.name`:: The name of the Operator to subscribe to. For the OpenShift Serverless Functions Operator, this is always `serverless-functions`.
++
+`spec.source`:: The name of the `CatalogSource` that provides the Operator. Use `redhat-operators` for the default OperatorHub catalog sources.
++
+`spec.sourceNamespace`:: The namespace of the `CatalogSource`. Use `openshift-marketplace` for the default OperatorHub catalog sources.
+
+. Create the `Subscription` object:
++
+[source,terminal]
+----
+$ oc apply -f serverless-functions-subscription.yaml
+----
+
+== Next steps
+
+* xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0].
