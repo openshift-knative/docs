@@ -72,7 +72,11 @@ $ oc logs deployment/orders-handler -c user-container
 
 == Connecting to a secured Kafka cluster
 
-To connect to a Kafka cluster that requires encryption or authentication, set `run.kafka.securityProtocol` to one of `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`, and add the matching `run.kafka.tls` or `run.kafka.sasl` configuration. For the full set of security and delivery options, see the upstream guide in xref:serverless-2:kafka.adoc#additional-resources[Additional resources].
+To connect to a Kafka cluster that requires encryption or authentication, set `run.kafka.securityProtocol` to one of `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`, and add the matching `run.kafka.tls` or `run.kafka.sasl` configuration. For the full set of security and delivery options, see the upstream guide in <<additional-resources>>.
+
+== Next steps
+
+* xref:serverless-2:console-plugin.adoc[Manage functions with the console plugin], an alternative to the `func` CLI workflow that lets you create and deploy functions from the web console.
 
 [id="additional-resources"]
 == Additional resources
