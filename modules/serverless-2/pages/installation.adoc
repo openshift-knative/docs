@@ -55,8 +55,6 @@ You can install the OpenShift Serverless Functions Operator from the OperatorHub
 .. The *Installed Namespace* is `openshift-serverless-functions`.
 .. Select an *Update Channel*:
 +
-The `candidate-v2` channel enables installation of the current Tech Preview release of the OpenShift Serverless Functions Operator.
-+
 Select the `candidate-v2` channel as the *Update Channel*. The `candidate-v2` channel enables installation of the latest Tech Preview release of the OpenShift Serverless Functions Operator.
 +
 .. Select *Automatic* or *Manual* approval strategy.

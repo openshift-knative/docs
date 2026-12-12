@@ -15,7 +15,7 @@ With {serverlessproductname} Functions 2.0, you write a function in a supported 
 * You have the `func` CLI installed.
 * You have a container engine such as Podman or Docker installed, which `func` uses to build the function image.
 
-Deploying to a cluster has further prerequisites, listed in xref:serverless-2:getting-started.adoc#building-and-deploying-a-function-to-the-cluster[Building and deploying a function to the cluster].
+Deploying to a cluster has further prerequisites, listed in <<building-and-deploying-a-function-to-the-cluster>>.
 
 == Developing a function locally
 
@@ -93,12 +93,6 @@ $ func invoke
 $ oc logs deployment/hello -c user-container
 ----
 
-== Next steps
-
-* xref:serverless-2:autoscaling-keda.adoc[Autoscale functions with the KEDA deployer].
-* xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka].
-* xref:serverless-2:console-plugin.adoc[Manage functions with the console plugin].
-
 == Cleanup
 
 To remove a deployed function, run the following command from the function directory:
@@ -107,3 +101,9 @@ To remove a deployed function, run the following command from the function direc
 ----
 $ func delete
 ----
+
+== Next steps
+
+* xref:serverless-2:autoscaling-keda.adoc[Autoscale functions with the KEDA deployer].
+* xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka].
+* xref:serverless-2:console-plugin.adoc[Manage functions with the console plugin].
