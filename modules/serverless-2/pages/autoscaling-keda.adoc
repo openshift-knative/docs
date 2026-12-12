@@ -65,3 +65,7 @@ By default, the function scales back to zero about five minutes after the last r
 ====
 A function scales on a single trigger type. The `keda` deployer does not support combining an `http` trigger and a `kafka` trigger on the same function.
 ====
+
+== Next steps
+
+* xref:serverless-2:kafka.adoc[Create event-driven functions with Apache Kafka], which scale on consumer lag with the same `keda` deployer.

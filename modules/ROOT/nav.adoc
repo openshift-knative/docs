@@ -38,8 +38,8 @@
 ** xref:serverless-2:installation.adoc[Installation]
 ** xref:serverless-2:getting-started.adoc[Getting started]
 ** xref:serverless-2:autoscaling-keda.adoc[Autoscaling functions with the KEDA deployer]
-** xref:serverless-2:console-plugin.adoc[Managing functions with the console plugin]
 ** xref:serverless-2:kafka.adoc[Event-driven functions with Apache Kafka]
+** xref:serverless-2:console-plugin.adoc[Managing functions with the console plugin]
 * Serverless Logic
 ** xref:serverless-logic:about.adoc[About OpenShift Serverless Logic]
 ** xref:serverless-logic:release-notes.adoc[Release notes]

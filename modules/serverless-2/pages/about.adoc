@@ -14,4 +14,4 @@ You develop and deploy functions with the `func` CLI. A typical workflow is to c
 
 == Next steps
 
-* xref:serverless-2:getting-started.adoc[Get started with {serverlessproductname} Functions 2.0].
+* xref:serverless-2:installation.adoc[Install {serverlessproductname} Functions 2.0].
