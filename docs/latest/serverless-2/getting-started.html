@@ -208,10 +208,10 @@
     <a class="nav-link" href="autoscaling-keda.html">Autoscaling functions with the KEDA deployer</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="console-plugin.html">Managing functions with the console plugin</a>
+    <a class="nav-link" href="kafka.html">Event-driven functions with Apache Kafka</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="kafka.html">Event-driven functions with Apache Kafka</a>
+    <a class="nav-link" href="console-plugin.html">Managing functions with the console plugin</a>
   </li>
 </ul>
   </li>
@@ -800,8 +800,8 @@
 <li><a href="#_prerequisites">Prerequisites</a></li>
 <li><a href="#_developing_a_function_locally">Developing a function locally</a></li>
 <li><a href="#building-and-deploying-a-function-to-the-cluster">Building and deploying a function to the cluster</a></li>
-<li><a href="#_next_steps">Next steps</a></li>
 <li><a href="#_cleanup">Cleanup</a></li>
+<li><a href="#_next_steps">Next steps</a></li>
 </ul>
 </div>
 </div>
@@ -939,6 +939,19 @@ $ func run</code></pre>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_cleanup"><a class="anchor" href="#_cleanup"></a>Cleanup</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To remove a deployed function, run the following command from the function directory:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ func delete</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_next_steps"><a class="anchor" href="#_next_steps"></a>Next steps</h2>
 <div class="sectionbody">
 <div class="ulist">
@@ -953,19 +966,6 @@ $ func run</code></pre>
 <p><a href="console-plugin.html" class="xref page">Manage functions with the console plugin</a>.</p>
 </li>
 </ul>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_cleanup"><a class="anchor" href="#_cleanup"></a>Cleanup</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>To remove a deployed function, run the following command from the function directory:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ func delete</code></pre>
-</div>
 </div>
 </div>
 </div>
