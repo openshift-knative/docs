@@ -109,6 +109,7 @@ To remove a function from the cluster, click the delete icon in the function's r
 
 == Additional resources
 
-* link:{plugin-repo}/demo/pdf-transcriber/README.md[PDF transcriber demo README]: an example Quarkus function that transcribes PDF files by using Claude on Google Cloud Vertex AI.
+* link:{plugin-repo}/demo/pdf-transcriber/README.md[PDF transcriber demo README]: an example Quarkus function that transcribes PDF files by using an LLM. You can use an API key from any LLM provider; the demo uses an Anthropic API key as the example.
+* link:{plugin-repo}/demo/pdf-transcriber/STEPS.md[PDF transcriber console walkthrough]: step-by-step instructions with screenshots for deploying the demo function with the console plugin.
 * link:{plugin-repo}/docs/ARCHITECTURE.md[Architecture]: plugin layers and design.
 * xref:serverless-2:getting-started.adoc[Getting started with {serverlessproductname} Functions 2.0]: the equivalent `func` CLI workflow.
